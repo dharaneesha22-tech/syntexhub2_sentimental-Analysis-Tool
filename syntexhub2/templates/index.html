@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Sentiment Analysis</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="card">
+
+        <h1>🤖 AI Sentiment Analysis</h1>
+
+        <p>
+            Enter your review below and predict whether it is
+            Positive or Negative.
+        </p>
+
+        <form action="/predict" method="POST">
+
+            <textarea
+                name="review"
+                placeholder="Enter your review here..."
+                required>{{ review if review else '' }}</textarea>
+
+            <button type="submit">
+                Predict Sentiment
+            </button>
+
+        </form>
+
+        {% if prediction %}
+
+        <div class="result">
+
+            <h2>{{ prediction }}</h2>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>
